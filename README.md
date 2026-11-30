@@ -1,0 +1,13 @@
+# Concorrência, da comutatividade aos sistemas distribuídos
+
+**Quando podemos trocar a ordem de duas operações?** A pergunta orienta este estudo de matemática aplicada à computação. O percurso começa pela composição de operações e avança até as decisões de coordenação em sistemas concorrentes e distribuídos.
+
+## Comece aqui
+
+[01 · Quando trocar a ordem muda o resultado?](docs/01-comutatividade.md) reúne o contexto histórico, duas demonstrações e um exercício que dá para resolver no papel.
+
+## Caminho de estudo
+
+A próxima nota vai representar dependências entre passos e enumerar as ordens permitidas. Essa ideia leva à sobreposição de cálculo e entrada/saída nas primeiras máquinas, ao escalonamento em sistemas operacionais e à coordenação de operações sobre estado compartilhado. Nos estudos distribuídos, a pergunta reaparece na forma de causalidade, consenso e mesclagem entre réplicas.
+
+Cada nota parte de um exemplo pequeno, declara suas hipóteses e mostra qual decisão o raciocínio sustenta. As notas registram as fontes para que o leitor possa aprofundar cada assunto.

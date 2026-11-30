@@ -1,0 +1,14 @@
+title: "Concorrência, da comutatividade aos sistemas distribuídos"
+summary: "Estudos sobre como a ordem das operações afeta o resultado, da composição de funções à coordenação entre réplicas."
+type: knowledge-base
+categories:
+  - applied-math
+  - computer-science
+  - concurrency-performance
+concepts:
+  - commutativity
+  - function-composition
+  - concurrency
+technologies: []
+status: in-progress
+featured: false
