@@ -19,6 +19,8 @@ As referências estão organizadas pela etapa do [roteiro](roteiro.md) em que ap
 
 - **B. A. Davey, H. A. Priestley.** *Introduction to Lattices and Order*. 2ª ed., Cambridge University Press, 2002. Ordens parciais nos capítulos iniciais e reticulados mais adiante, que voltam na nota 13.
 - **A. B. Kahn.** "Topological sorting of large networks". *Communications of the ACM*, 5(11), 1962.
+- **D. G. Malcolm, J. H. Roseboom, C. E. Clark, W. Fazar.** "Application of a technique for research and development program evaluation". *Operations Research*, 7(5), 1959. O artigo do PERT.
+- **James E. Kelley, Morgan R. Walker.** "Critical-path planning and scheduling". *Eastern Joint Computer Conference*, 1959. O artigo do CPM.
 - **Donald E. Knuth.** *The Art of Computer Programming*, vol. 1, seção 2.2.3, "Topological sorting". Addison-Wesley.
 
 ## 03 · Intercalações e atomicidade

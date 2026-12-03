@@ -7,7 +7,7 @@ Cada nota tem um código em [`code/`](../code/) que reproduz os exemplos e as ta
 | # | Nota | Matemática | Computação | Código |
 | --- | --- | --- | --- | --- |
 | 01 | [Comutatividade](01-comutatividade.md) | composição de funções, contraexemplo | ordem altera o estado | verificar se duas operações comutam e enumerar as ordens permitidas |
-| 02 | Dependências como setas | ordem parcial, DAG, extensões lineares | ordenação topológica, escalonamento de tarefas | algoritmo de Kahn e enumeração de todas as ordenações topológicas |
+| 02 | [Dependências como setas](02-dependencias.md) | ordem parcial, DAG, extensões lineares | ordenação topológica, escalonamento de tarefas | algoritmo de Kahn e enumeração de todas as ordenações topológicas |
 | 03 | Intercalações e atomicidade | combinatória: $\binom{m+n}{n}$ intercalações | `x = x + 1` vira ler, somar e escrever; atualização perdida | simulador determinístico que executa todas as intercalações de dois programas |
 | 04 | Independência e traços | monoide de traços (palavras módulo comutação) | intercalações equivalentes, redução de ordem parcial | agrupar intercalações em classes de equivalência |
 | 05 | Exclusão mútua | invariantes; *safety* e *liveness* | Peterson, padaria de Lamport, semáforos | verificar Peterson por busca exaustiva de estados |
