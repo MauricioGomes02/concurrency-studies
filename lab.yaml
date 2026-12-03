@@ -9,6 +9,9 @@ concepts:
   - commutativity
   - function-composition
   - concurrency
-technologies: []
+  - partial-order
+  - idempotence
+technologies:
+  - python
 status: in-progress
 featured: false

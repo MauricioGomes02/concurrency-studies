@@ -11,3 +11,7 @@
 A próxima nota vai representar dependências entre passos e enumerar as ordens permitidas. Essa ideia leva à sobreposição de cálculo e entrada/saída nas primeiras máquinas, ao escalonamento em sistemas operacionais e à coordenação de operações sobre estado compartilhado. Nos estudos distribuídos, a pergunta reaparece na forma de causalidade, consenso e mesclagem entre réplicas.
 
 Cada nota parte de um exemplo pequeno, declara suas hipóteses e mostra qual decisão o raciocínio sustenta. As notas registram as fontes para que o leitor possa aprofundar cada assunto.
+
+- [Roteiro](docs/roteiro.md): as 14 etapas, da comutatividade à verificação formal, com o código previsto para cada uma.
+- [Referências](docs/referencias.md): livros e artigos originais organizados por etapa.
+- [`code/`](code/): programas que reproduzem os exemplos das notas. Execute, por exemplo, `python3 code/01_commutativity.py`.
