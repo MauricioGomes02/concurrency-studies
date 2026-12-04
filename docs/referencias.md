@@ -21,10 +21,14 @@ As referências estão organizadas pela etapa do [roteiro](roteiro.md) em que ap
 - **A. B. Kahn.** "Topological sorting of large networks". *Communications of the ACM*, 5(11), 1962.
 - **D. G. Malcolm, J. H. Roseboom, C. E. Clark, W. Fazar.** "Application of a technique for research and development program evaluation". *Operations Research*, 7(5), 1959. O artigo do PERT.
 - **James E. Kelley, Morgan R. Walker.** "Critical-path planning and scheduling". *Eastern Joint Computer Conference*, 1959. O artigo do CPM.
+- **R. P. Dilworth.** "A decomposition theorem for partially ordered sets". *Annals of Mathematics*, 51(1), 1950. A largura e a cobertura por cadeias.
+- **L. Mirsky.** "A dual of Dilworth's decomposition theorem". *The American Mathematical Monthly*, 78(8), 1971. A altura e a partição em anticadeias, que são as ondas.
 - **Donald E. Knuth.** *The Art of Computer Programming*, vol. 1, seção 2.2.3, "Topological sorting". Addison-Wesley.
 
 ## 03 · Intercalações e atomicidade
 
+- **A. J. Bernstein.** "Analysis of programs for parallel processing". *IEEE Transactions on Electronic Computers*, EC-15(5), 1966. As condições de leitura e escrita que decidem quando dois passos comutam.
+- **Nancy G. Leveson, Clark S. Turner.** "An investigation of the Therac-25 accidents". *IEEE Computer*, 26(7), 1993. O caso real que abre a nota 03.
 - **Allen B. Downey.** *The Little Book of Semaphores*. Muitos quebra-cabeças de sincronização, com o raciocínio por intercalações. **(grátis)** <https://greenteapress.com/wp/semaphores/>
 - **Paul E. McKenney.** *Is Parallel Programming Hard, And, If So, What Can You Do About It?* Referência profunda sobre o hardware e o custo da sincronização. **(grátis)** <https://kernel.org/pub/linux/kernel/people/paulmck/perfbook/perfbook.html>
 
