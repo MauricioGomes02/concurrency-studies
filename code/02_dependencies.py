@@ -1,6 +1,7 @@
 """Note 02 · Dependencies as arrows.
 
-Reproduces the examples and the answer table from docs/02-dependencias.md.
+Reproduces the lemma checks, the counts and the answer table from
+docs/02-dependencias.md.
 
 A dependency graph is a set of nodes plus arrows (a, b) meaning "a before b".
 The allowed orders are its topological orders, also called linear extensions.
@@ -9,6 +10,7 @@ Run with:  python3 code/02_dependencies.py
 """
 
 from collections.abc import Callable, Iterator
+from dataclasses import dataclass
 
 Operation = Callable[[int], int]
 Edge = tuple[str, str]
@@ -119,33 +121,104 @@ def incomparable_pairs(nodes: list[str], edges: set[Edge]) -> list[Edge]:
     ]
 
 
-def commute(f: Operation, g: Operation, domain=range(-50, 51)) -> bool:
-    """Finite check: can refute commutativity, never prove it (see note 01)."""
-    return all(g(f(x)) == f(g(x)) for x in domain)
+# --- Counting and measuring the partial order --------------------------------
+
+def minimal(nodes: frozenset[str], closure: set[Edge]) -> list[str]:
+    return sorted(m for m in nodes if not any((a, m) in closure for a in nodes))
 
 
-def run(order: list[str], ops: dict[str, Operation], initial: int = 0) -> list[int]:
-    steps = [initial]
-    for name in order:
-        steps.append(ops[name](steps[-1]))
-    return steps
+def count_extensions(nodes: frozenset[str], closure: set[Edge], memo=None) -> int:
+    """e(P) by the recurrence e(P) = sum over minimal m of e(P minus m)."""
+    memo = {} if memo is None else memo
+    if not nodes:
+        return 1
+    if nodes not in memo:
+        memo[nodes] = sum(count_extensions(nodes - {m}, closure, memo)
+                          for m in minimal(nodes, closure))
+    return memo[nodes]
 
 
-def report(title: str, ops: dict[str, Operation], edges: set[Edge]) -> None:
+def height(nodes: list[str], edges: set[Edge]) -> int:
+    """Size of the longest chain (longest path counted in nodes)."""
+    closure = reachable(nodes, edges)
+    longest = {}
+    for node in kahn(nodes, edges):
+        longest[node] = 1 + max((longest[a] for a in longest if (a, node) in closure), default=0)
+    return max(longest.values())
+
+
+def width(nodes: list[str], edges: set[Edge]) -> int:
+    """Size of the largest antichain, by brute force over subsets."""
+    closure = reachable(nodes, edges)
+    best = 0
+    for mask in range(1 << len(nodes)):
+        chosen = [n for i, n in enumerate(nodes) if mask >> i & 1]
+        if all((a, b) not in closure and (b, a) not in closure
+               for i, a in enumerate(chosen) for b in chosen[i + 1:]):
+            best = max(best, len(chosen))
+    return best
+
+
+# --- Affine operations x -> a*x + b ------------------------------------------
+
+@dataclass(frozen=True)
+class Affine:
+    a: int
+    b: int
+
+    def __call__(self, x: int) -> int:
+        return self.a * x + self.b
+
+    def then(self, g: "Affine") -> "Affine":
+        """Apply self first, then g: g(self(x)) = g.a*self.a*x + (g.a*self.b + g.b)."""
+        return Affine(g.a * self.a, g.a * self.b + g.b)
+
+    def commutes_with(self, g: "Affine") -> bool:
+        """Criterion of note 02: b_f (a_g - 1) == b_g (a_f - 1)."""
+        return self.b * (g.a - 1) == g.b * (self.a - 1)
+
+    def gap(self, g: "Affine") -> int:
+        """g(f(x)) - f(g(x)), which does not depend on x."""
+        return self.b * (g.a - 1) - g.b * (self.a - 1)
+
+    def __str__(self) -> str:
+        a = "x" if self.a == 1 else f"{self.a}x"
+        return a if self.b == 0 else f"{a} + {self.b}"
+
+
+IDENTITY = Affine(1, 0)
+
+
+def report(title: str, ops: dict[str, Affine], edges: set[Edge]) -> None:
     nodes = list(ops)
+    closure = reachable(nodes, edges)
+    layers = waves(nodes, edges)
+    h, w = height(nodes, edges), width(nodes, edges)
+    orders = list(all_orders(nodes, edges))
+    e = count_extensions(frozenset(nodes), closure)
+    assert len(layers) == h, "Mirsky's theorem"
+    assert e == len(orders), "recurrence for e(P)"
+
     print(f"\n{title}")
-    print("  waves:", " | ".join(", ".join(w) for w in waves(nodes, edges)))
-    for order in all_orders(nodes, edges):
-        steps = run(order, ops)
-        print(f"  {', '.join(order):<11} {' → '.join(map(str, steps)):<22} {steps[-1]}")
+    print("  waves:", " | ".join(", ".join(layer) for layer in layers))
+    print(f"  height h = {h} (= number of waves), width w = {w}, e(P) = {e}")
+    for order in orders:
+        total = IDENTITY
+        for name in order:
+            total = total.then(ops[name])
+        print(f"  {', '.join(order):<11} {str(total):<9} at x = 0: {total(0)}")
     for a, b in incomparable_pairs(nodes, edges):
-        verdict = "commute" if commute(ops[a], ops[b]) else "do NOT commute"
-        print(f"  free pair {a}–{b}: {verdict}")
+        f, g = ops[a], ops[b]
+        if f.commutes_with(g):
+            print(f"  free pair {a}–{b}: commute")
+        else:
+            print(f"  free pair {a}–{b}: do NOT commute, "
+                  f"{a}-then-{b} minus {b}-then-{a} = {f.gap(g)} for every x")
 
 
 if __name__ == "__main__":
-    add = lambda k: (lambda x: x + k)
-    mul = lambda k: (lambda x: x * k)
+    add = lambda k: Affine(1, k)
+    mul = lambda c: Affine(c, 0)
 
     edges = {("A", "B"), ("A", "C"), ("C", "D")}
 
@@ -157,6 +230,14 @@ if __name__ == "__main__":
 
     report("Fix 2, keep the arrows and make B add 3:",
            {"A": add(1), "B": add(3), "C": add(2), "D": add(4)}, edges)
+
+    print("\nSpecial cases of e(P):")
+    for n in range(1, 6):
+        names = [chr(ord("A") + i) for i in range(n)]
+        chain = {(names[i], names[i + 1]) for i in range(n - 1)}
+        e_chain = count_extensions(frozenset(names), reachable(names, chain))
+        e_anti = count_extensions(frozenset(names), set())
+        print(f"  n = {n}: chain e = {e_chain}, antichain e = {e_anti} (= {n}!)")
 
     print("\nA cycle has no allowed order:")
     try:
